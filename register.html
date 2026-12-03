@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Demo Account | MedCare+</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/images/logo.png" alt="MedCare+ Logo">
+        <span>MedCare<em>+</em></span>
+      </a>
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="doctors.html" class="nav-link">Doctors</a>
+        <a href="my-appointments.html" class="nav-link">My Appointments</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <div class="mobile-only-actions" id="mobileNavActions"></div>
+      </nav>
+      <div class="nav-actions" id="navActions"></div>
+      <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="auth-section">
+      <div class="container">
+        <div class="auth-container">
+          <aside class="auth-aside">
+            <div>
+              <span class="hero-badge" style="margin-bottom:16px;">New Patient Registration</span>
+              <h2>Create Your MedCare+ Account</h2>
+              <p>Register in seconds to schedule online appointments, save your patient profile, and track visit history.</p>
+              <div class="auth-perks">
+                <div class="auth-perk-item">
+                  <span class="auth-perk-dot">&#10003;</span>
+                  <span>Fast 7-step guided appointment booking</span>
+                </div>
+                <div class="auth-perk-item">
+                  <span class="auth-perk-dot">&#10003;</span>
+                  <span>Track upcoming, completed &amp; cancelled visits</span>
+                </div>
+                <div class="auth-perk-item">
+                  <span class="auth-perk-dot">&#10003;</span>
+                  <span>Persistent data saved locally across reloads</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="demo-notice-box">
+              <strong>Demo Notice:</strong><br>
+              Registration stores a demonstration patient profile in browser LocalStorage only — do not enter real sensitive passwords.
+            </div>
+          </aside>
+
+          <div class="auth-form-panel">
+            <h1>Register</h1>
+            <p class="auth-form-subtitle">Complete your details below to create a demo patient account.</p>
+
+            <div id="registerAlert" class="auth-alert hidden" role="alert"></div>
+
+            <form id="registerForm" class="auth-form" novalidate>
+              <div class="field-group">
+                <label for="regFullName">Full Name *</label>
+                <input type="text" id="regFullName" class="form-control" placeholder="Alex Morgan" required>
+                <span class="form-error" id="regFullNameErr"></span>
+              </div>
+
+              <div class="field-group">
+                <label for="regEmail">Email Address *</label>
+                <input type="email" id="regEmail" class="form-control" placeholder="alex.morgan@example.com" required>
+                <span class="form-error" id="regEmailErr"></span>
+              </div>
+
+              <div class="field-group">
+                <label for="regPhone">Phone Number *</label>
+                <input type="tel" id="regPhone" class="form-control" placeholder="+1 (555) 234-8910" required>
+                <span class="form-error" id="regPhoneErr"></span>
+              </div>
+
+              <div class="field-group">
+                <label for="regPassword">Password *</label>
+                <div class="password-input-wrap">
+                  <input type="password" id="regPassword" class="form-control" placeholder="Minimum 6 characters" required>
+                  <button type="button" class="toggle-password-btn" data-toggle-password="regPassword">Show</button>
+                </div>
+                <span class="form-error" id="regPasswordErr"></span>
+              </div>
+
+              <div class="field-group">
+                <label for="regConfirmPassword">Confirm Password *</label>
+                <div class="password-input-wrap">
+                  <input type="password" id="regConfirmPassword" class="form-control" placeholder="Re-enter password" required>
+                  <button type="button" class="toggle-password-btn" data-toggle-password="regConfirmPassword">Show</button>
+                </div>
+                <span class="form-error" id="regConfirmPasswordErr"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="margin-top:6px;">Create Demo Account</button>
+            </form>
+
+            <p class="auth-divider">
+              Already have an account? <a href="login.html" class="auth-link">Sign in here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026 MedCare+ Online Appointment Booking System. All rights reserved.</span>
+        <span>Frontend Demo Platform &bull; Powered by LocalStorage</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/auth.js"></script>
+</body>
+</html>

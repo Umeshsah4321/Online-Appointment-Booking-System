@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Responsive Media Queries (css/responsive.css)
+   Desktops, Laptops, Tablets, Android Phones & iPhones
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .grid-4,
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-search-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-summary-card {
+    position: static;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .appointment-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .appointment-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 920px) {
+  .mobile-toggle {
+    display: inline-flex;
+  }
+
+  .nav-actions {
+    display: none;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    padding: 18px 24px 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.24s ease, opacity 0.2s ease;
+    z-index: 999;
+  }
+
+  .nav-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-link {
+    padding: 11px 14px;
+    font-size: 1rem;
+  }
+
+  .mobile-only-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .auth-container,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-stepper {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section {
+    padding: 54px 0;
+  }
+
+  .hero-section {
+    padding: 54px 0 96px;
+  }
+
+  .hero-visual-card img {
+    height: 220px;
+  }
+
+  .hero-search-form,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .kpi-grid,
+  .option-grid,
+  .appointment-meta-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .slots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-wizard-card,
+  .profile-panel,
+  .auth-form-panel,
+  .auth-aside {
+    padding: 24px 18px;
+  }
+
+  .wizard-footer-nav {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .wizard-footer-nav .btn {
+    width: 100%;
+  }
+
+  .doctor-card-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    max-width: none;
+  }
+
+  /* Prevent iOS Safari zoom on input focus */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .booking-stepper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+  }
+}

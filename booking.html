@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment | MedCare+</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo">
+        <img src="assets/images/logo.png" alt="MedCare+ Logo">
+        <span>MedCare<em>+</em></span>
+      </a>
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="doctors.html" class="nav-link">Doctors</a>
+        <a href="my-appointments.html" class="nav-link">My Appointments</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <div class="mobile-only-actions" id="mobileNavActions"></div>
+      </nav>
+      <div class="nav-actions" id="navActions"></div>
+      <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Book Your Appointment</h1>
+        <p>Complete our guided 7-step scheduling flow to reserve an available consultation slot with instant confirmation.</p>
+      </div>
+    </section>
+
+    <section class="section" id="bookingWizardRoot">
+      <div class="container">
+        <!-- Auth Gate if User Is Not Logged In -->
+        <div id="bookingAuthGate" class="empty-state hidden">
+          <span class="badge badge-warning" style="margin-bottom:12px;">Demo Account Sign-In Required</span>
+          <h3>Please sign in to book an appointment</h3>
+          <p style="max-width:540px;margin:0 auto 22px;">
+            To keep your appointments organized in your personal dashboard, please sign in with your demo account (or create a free demo account in seconds).
+          </p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+            <a href="login.html?redirect=booking.html" class="btn btn-primary">Sign In to Continue</a>
+            <a href="register.html?redirect=booking.html" class="btn btn-outline">Create Demo Account</a>
+          </div>
+        </div>
+
+        <!-- 7-Step Booking Wizard -->
+        <div id="bookingShell" class="booking-layout hidden">
+          <div class="booking-wizard-card">
+            <div class="booking-stepper" id="bookingStepper" aria-label="Booking Progress"></div>
+
+            <div id="bookingStepError" class="auth-alert auth-alert-error hidden" role="alert"></div>
+
+            <div id="bookingStepBody"></div>
+
+            <div class="wizard-footer-nav" id="bookingWizardFooter">
+              <button type="button" class="btn btn-outline" id="bookingPrevBtn">&larr; Back</button>
+              <button type="button" class="btn btn-primary" id="bookingNextBtn">Continue &rarr;</button>
+            </div>
+          </div>
+
+          <aside class="booking-summary-card" aria-label="Live Appointment Summary">
+            <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:14px;">Appointment Summary</h3>
+            <div class="summary-row"><span>Service</span><strong id="sumService">Not selected</strong></div>
+            <div class="summary-row"><span>Doctor</span><strong id="sumDoctor">Not selected</strong></div>
+            <div class="summary-row"><span>Date</span><strong id="sumDate">Not selected</strong></div>
+            <div class="summary-row"><span>Time</span><strong id="sumTime">Not selected</strong></div>
+            <div class="summary-row"><span>Patient</span><strong id="sumPatient">—</strong></div>
+            <div class="summary-total">
+              <span>Consultation Fee</span>
+              <span id="sumFee" style="font-size:1.25rem;">$0</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-brand">
+            <img src="assets/images/logo.png" alt="MedCare+ Logo">
+            <span>MedCare+</span>
+          </a>
+          <p style="font-size:0.92rem;line-height:1.65;color:#94a3b8;">
+            Modern online medical appointment booking platform connecting patients with trusted physicians across primary and specialty care.
+          </p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Medical Services</a></li>
+            <li><a href="doctors.html">Find a Doctor</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="my-appointments.html">My Appointments</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company &amp; Support</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="login.html">Patient Login</a></li>
+            <li><a href="register.html">Create Account</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Information</h4>
+          <ul class="footer-links" style="color:#94a3b8;">
+            <li>500 Medical Plaza, Suite 200, Boston, MA</li>
+            <li>Phone: +1 (800) 555-0199</li>
+            <li>Email: care@medcareplus.demo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 MedCare+ Online Appointment Booking System. All rights reserved.</span>
+        <span>Frontend Demo Platform &bull; Powered by LocalStorage</span>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/booking.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
